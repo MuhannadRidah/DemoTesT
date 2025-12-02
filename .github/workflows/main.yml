@@ -1,0 +1,20 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Say hello (fake test)
+        run: echo "Tests passed! Ready to deploy"
+
+      - name: Fake deploy
+        run: |
+          echo "Deploying to production..."
+          echo "Version $(git rev-parse --short HEAD) deployed successfully!"
